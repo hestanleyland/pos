@@ -324,28 +324,50 @@
   /* ================= ORDER SCREEN ================= */
   #screen-order{
     display:none;
-    grid-template-columns:96px 1fr 380px;
     height:100vh; width:100vw;
   }
   #screen-order.active{display:grid;}
+  /* Layout "top": ticket left · categories horizontal bar on top · items below */
+  #screen-order.layout-top{
+    grid-template-columns:380px 1fr;
+    grid-template-rows:auto 1fr;
+    grid-template-areas:"ticket rail" "ticket menu";
+  }
+  /* Layout "right": ticket left · items in middle · categories vertical rail on the right */
+  #screen-order.layout-right{
+    grid-template-columns:380px 1fr 96px;
+    grid-template-rows:1fr;
+    grid-template-areas:"ticket menu rail";
+  }
   .rail{
+    grid-area:rail;
     background:var(--ink); display:flex; flex-direction:column; align-items:center;
     padding:16px 0; gap:6px; overflow-y:auto;
+  }
+  #screen-order.layout-top .rail{
+    flex-direction:row; align-items:center; padding:12px 20px; gap:8px;
+    overflow-x:auto; overflow-y:hidden;
   }
   .rail-back{
     width:76px; padding:10px 4px; background:transparent; border:none; border-radius:12px;
     color:var(--amber); font-weight:700; font-size:11px; cursor:pointer; margin-bottom:10px;
+    flex-shrink:0;
   }
+  #screen-order.layout-top .rail-back{width:auto; margin-bottom:0; padding:10px 14px;}
   .cat-btn{
     width:76px; padding:12px 4px; background:transparent; border:none; border-radius:12px;
     color:#B8AE96; font-family:'Inter',sans-serif; font-weight:600; font-size:11.5px;
     display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer;
+    flex-shrink:0;
+  }
+  #screen-order.layout-top .cat-btn{
+    width:auto; flex-direction:row; padding:10px 16px; white-space:nowrap; border-radius:20px;
   }
   .cat-btn .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55;}
   .cat-btn.active{background:var(--amber); color:var(--ink);}
   .cat-btn.active .dot{opacity:1;}
 
-  .menu{background:var(--paper); padding:20px 24px 24px; overflow-y:auto;}
+  .menu{grid-area:menu; background:var(--paper); padding:20px 24px 24px; overflow-y:auto;}
   .menu-header{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px;}
   .menu-header h1{font-family:'Fraunces',serif; font-weight:700; font-size:24px;}
   .order-context{
@@ -361,7 +383,7 @@
   .item-name{font-weight:700; font-size:13.5px; line-height:1.25;}
   .item-price{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--amber-dark); font-weight:600; margin-top:auto;}
 
-  .ticket-wrap{background:#DCD3BA; display:flex; flex-direction:column; padding:16px 14px;}
+  .ticket-wrap{grid-area:ticket; background:#DCD3BA; display:flex; flex-direction:column; padding:16px 14px;}
   .ticket{
     background:var(--white); border-radius:6px; flex:1; display:flex; flex-direction:column;
     overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.18); position:relative;
@@ -485,6 +507,37 @@
   .settings-note{font-size:11.5px; color:var(--slate); margin-top:-8px; margin-bottom:14px; line-height:1.5;}
   .save-toast{display:none; background:#E3EBE3; color:var(--herb); border-radius:8px; padding:9px 12px; font-size:12.5px; font-weight:600; margin-top:10px;}
   .save-toast.show{display:block;}
+
+  .layout-picker{display:flex; gap:16px; margin-bottom:10px;}
+  .layout-card{
+    background:var(--white); border:2px solid var(--slate-line); border-radius:14px;
+    padding:14px; width:220px; cursor:pointer; transition:border-color .15s;
+  }
+  .layout-card.selected{border-color:var(--amber);}
+  .lc-diagram{
+    display:grid; height:120px; border-radius:8px; overflow:hidden;
+    background:#EFE9D8; padding:4px; gap:4px;
+  }
+  .lc-diagram.lc-top{grid-template-columns:38px 1fr; grid-template-rows:24px 1fr;}
+  .lc-diagram.lc-top .lc-ticket{grid-row:1/3;}
+  .lc-diagram.lc-right{grid-template-columns:38px 1fr 18px; grid-template-rows:1fr;}
+  .lc-ticket{
+    background:var(--ink); color:var(--paper); border-radius:5px; font-size:8.5px;
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.2;
+  }
+  .lc-cats{
+    background:var(--amber); border-radius:5px; font-size:8px; color:var(--ink); font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lc-items{
+    background:var(--white); border:1px dashed var(--slate-line); border-radius:5px; font-size:8px; color:var(--slate);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lc-cats-v{
+    background:var(--amber); border-radius:5px; font-size:7.5px; color:var(--ink); font-weight:700;
+    display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.2;
+  }
+  .lc-label{font-size:12px; font-weight:600; margin-top:10px; text-align:center;}
 
   .pin-gate-pad{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px;}
   .pin-gate-pad button{aspect-ratio:1; border-radius:50%; border:none; background:var(--paper); font-family:'IBM Plex Mono',monospace; font-size:18px; font-weight:600; cursor:pointer;}
@@ -807,6 +860,14 @@ let hardwareSettings = {
   squareLocationId:"", squareDeviceId:"", squareAccessToken:""
 };
 
+/* Order screen layout — switchable in Admin ▸ Settings. */
+let appSettings = { orderLayout: "top" }; // 'top' | 'right'
+function applyOrderLayout(){
+  const el = document.getElementById('screen-order');
+  el.classList.remove('layout-top','layout-right');
+  el.classList.add('layout-' + appSettings.orderLayout);
+}
+
 /* ===================== CALLER ID / CUSTOMER HISTORY =====================
    In production this data comes from your VoIP provider's webhook (e.g. RingCentral,
    Ooma, Grasshopper) firing on incoming call, or a caller-ID box on a landline.
@@ -1065,6 +1126,7 @@ function startNewOrder(meta){
   enterOrderScreen();
 }
 function enterOrderScreen(){
+  applyOrderLayout();
   renderCategories();
   renderTicket();
   showScreen('screen-order');
@@ -1493,6 +1555,28 @@ function renderAdminSettings(body){
   body.innerHTML = `
     <h2>打印机 / 刷卡机设置 Hardware Settings</h2>
     <div class="admin-section">
+      <h3>点餐页布局 Order Screen Layout</h3>
+      <div class="layout-picker">
+        <div class="layout-card ${appSettings.orderLayout==='top'?'selected':''}" onclick="setOrderLayout('top')">
+          <div class="lc-diagram lc-top">
+            <div class="lc-ticket">收据<br>Ticket</div>
+            <div class="lc-cats">菜单类目 Categories</div>
+            <div class="lc-items">菜品 Items</div>
+          </div>
+          <div class="lc-label">布局一 · 类目在上，菜品在下</div>
+        </div>
+        <div class="layout-card ${appSettings.orderLayout==='right'?'selected':''}" onclick="setOrderLayout('right')">
+          <div class="lc-diagram lc-right">
+            <div class="lc-ticket">收据<br>Ticket</div>
+            <div class="lc-items">菜品 Items</div>
+            <div class="lc-cats-v">类目<br>Cats</div>
+          </div>
+          <div class="lc-label">布局二 · 类目在右，菜品居中</div>
+        </div>
+      </div>
+      <div class="settings-note">两侧收据都固定在左边，方便员工结账时视线不用来回移动。切换后马上生效，重新进入点餐页即可看到。</div>
+    </div>
+    <div class="admin-section">
       <h3>小票打印机 Kitchen / Receipt Printer</h3>
       <div class="settings-form">
         <div class="field"><label>打印机型号 Printer Model/Name</label>
@@ -1527,6 +1611,10 @@ function renderAdminSettings(body){
       </div>
     </div>
   `;
+}
+function setOrderLayout(mode){
+  appSettings.orderLayout = mode;
+  renderAdminSettings(document.getElementById('adminBody'));
 }
 function saveHardwareSettings(){
   hardwareSettings = {
