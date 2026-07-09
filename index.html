@@ -427,6 +427,71 @@
     #printTicket .pt-row{display:flex; justify-content:space-between; font-size:12px; margin:3px 0;}
     #printTicket hr{border:none; border-top:1px dashed #000; margin:8px 0;}
   }
+
+  /* ================= ADMIN ================= */
+  #screen-admin{background:var(--paper); flex-direction:row;}
+  .admin-nav{
+    width:200px; background:var(--ink); padding:20px 0; display:flex; flex-direction:column; flex-shrink:0;
+  }
+  .admin-nav .an-title{color:var(--amber); font-family:'Fraunces',serif; font-weight:700; font-size:17px; padding:0 20px 18px;}
+  .admin-tab{
+    text-align:left; background:none; border:none; color:#B8AE96; padding:13px 20px;
+    font-size:13.5px; font-weight:600; cursor:pointer; border-left:3px solid transparent;
+  }
+  .admin-tab.active{background:#2E2A22; color:var(--amber); border-left-color:var(--amber);}
+  .admin-nav .an-exit{margin-top:auto; padding:13px 20px; color:var(--ember); font-weight:700; font-size:13px; background:none; border:none; text-align:left; cursor:pointer;}
+  .admin-body{flex:1; padding:26px 34px; overflow-y:auto;}
+  .admin-body h2{font-family:'Fraunces',serif; font-size:24px; margin-bottom:18px;}
+  .admin-section{margin-bottom:28px;}
+  .admin-section h3{font-size:13px; text-transform:uppercase; letter-spacing:.5px; color:var(--slate); margin-bottom:10px; font-weight:700;}
+
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px;}
+  .stat-card{background:var(--white); border:1.5px solid var(--slate-line); border-radius:14px; padding:18px 20px;}
+  .stat-card .sc-label{font-size:11.5px; color:var(--slate); text-transform:uppercase; letter-spacing:.5px; font-weight:700;}
+  .stat-card .sc-val{font-family:'IBM Plex Mono',monospace; font-size:26px; font-weight:700; margin-top:6px;}
+
+  .bar-row{display:flex; align-items:center; gap:12px; padding:8px 0;}
+  .bar-row .br-name{width:220px; font-size:13px; font-weight:600; flex-shrink:0;}
+  .bar-row .br-track{flex:1; height:10px; background:var(--paper-dark); border-radius:6px; overflow:hidden;}
+  .bar-row .br-fill{height:100%; background:var(--amber);}
+  .bar-row .br-qty{width:56px; text-align:right; font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--slate);}
+
+  .admin-table{width:100%; border-collapse:collapse; background:var(--white); border:1.5px solid var(--slate-line); border-radius:12px; overflow:hidden;}
+  .admin-table th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--slate); background:var(--paper-dark); padding:10px 14px;}
+  .admin-table td{padding:10px 14px; font-size:13.5px; border-top:1px solid #EFEAE0;}
+  .admin-table input, .admin-table select{
+    border:1.5px solid var(--slate-line); border-radius:7px; padding:6px 8px; font-size:13px; font-family:'IBM Plex Mono',monospace; width:100%;
+  }
+  .row-del{background:none; border:none; color:var(--ember); font-size:15px; cursor:pointer;}
+  .admin-add-form{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; align-items:center;}
+  .admin-add-form input, .admin-add-form select{
+    border:1.5px solid var(--slate-line); border-radius:8px; padding:9px 11px; font-size:13px; font-family:'Inter',sans-serif;
+  }
+  .admin-add-form input[type=text]{flex:1; min-width:140px;}
+  .admin-btn{background:var(--ink); color:var(--paper); border:none; border-radius:8px; padding:9px 16px; font-weight:700; font-size:13px; cursor:pointer;}
+  .admin-btn.save{background:var(--herb); color:white;}
+
+  .history-row{background:var(--white); border:1.5px solid var(--slate-line); border-radius:12px; padding:14px 18px; margin-bottom:10px; cursor:pointer;}
+  .history-row .hr-top{display:flex; justify-content:space-between; align-items:center;}
+  .history-row .hr-label{font-weight:700; font-size:14px;}
+  .history-row .hr-time{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--slate);}
+  .history-row .hr-total{font-family:'IBM Plex Mono',monospace; font-weight:700; color:var(--amber-dark);}
+  .history-row .hr-items{margin-top:10px; padding-top:10px; border-top:1px dashed var(--slate-line); font-size:12.5px; color:var(--slate); display:none;}
+  .history-row.expanded .hr-items{display:block;}
+  .history-empty{color:var(--slate); text-align:center; margin-top:40px; font-size:14px;}
+
+  .settings-form{background:var(--white); border:1.5px solid var(--slate-line); border-radius:14px; padding:22px; max-width:480px;}
+  .settings-form .field{margin-bottom:14px;}
+  .settings-note{font-size:11.5px; color:var(--slate); margin-top:-8px; margin-bottom:14px; line-height:1.5;}
+  .save-toast{display:none; background:#E3EBE3; color:var(--herb); border-radius:8px; padding:9px 12px; font-size:12.5px; font-weight:600; margin-top:10px;}
+  .save-toast.show{display:block;}
+
+  .pin-gate-pad{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px;}
+  .pin-gate-pad button{aspect-ratio:1; border-radius:50%; border:none; background:var(--paper); font-family:'IBM Plex Mono',monospace; font-size:18px; font-weight:600; cursor:pointer;}
+  .pin-gate-dots{display:flex; justify-content:center; gap:10px; margin:14px 0;}
+  .pin-gate-dots .pgd{width:12px;height:12px;border-radius:50%;border:2px solid var(--slate-line);}
+  .pin-gate-dots .pgd.filled{background:var(--amber); border-color:var(--amber);}
+
   ::-webkit-scrollbar{width:8px;}
   ::-webkit-scrollbar-thumb{background:var(--slate-line); border-radius:4px;}
 </style>
@@ -458,7 +523,7 @@
     <div class="pin-dots" id="pinDots"></div>
     <div class="pin-grid" id="pinGrid"></div>
   </div>
-  <div class="login-hint">演示模式：输入任意 4 位数字即可登录 · Demo: any 4 digits works</div>
+  <div class="login-hint">演示账号：员工 1234 / 2345 / 3456 · 管理员 9999</div>
 </div>
 
 <!-- ============ HOME ============ -->
@@ -470,6 +535,7 @@
     <div style="display:flex; align-items:center;">
       <div class="clock" id="clockDisplay"></div>
       <button class="simcall-btn" onclick="simulateIncomingCall()">☎ 模拟来电 Test Call</button>
+      <button class="simcall-btn" onclick="openAdminGate()">⚙ 管理后台 Admin</button>
       <button class="logout-btn" onclick="logout()">登出 Logout</button>
     </div>
   </div>
@@ -590,6 +656,31 @@
   </div>
 </div>
 
+<!-- ============ ADMIN ============ -->
+<div class="screen" id="screen-admin">
+  <div class="admin-nav">
+    <div class="an-title">⚙ 管理后台</div>
+    <button class="admin-tab" data-tab="menu" onclick="switchAdminTab('menu')">🍜 菜单管理 Menu</button>
+    <button class="admin-tab" data-tab="reports" onclick="switchAdminTab('reports')">📊 销售报表 Reports</button>
+    <button class="admin-tab" data-tab="staff" onclick="switchAdminTab('staff')">👤 员工账号 Staff</button>
+    <button class="admin-tab" data-tab="history" onclick="switchAdminTab('history')">🧾 历史订单 Orders</button>
+    <button class="admin-tab" data-tab="settings" onclick="switchAdminTab('settings')">🖨 打印/刷卡设置</button>
+    <button class="an-exit" onclick="goHome()">← 退出后台</button>
+  </div>
+  <div class="admin-body" id="adminBody"></div>
+</div>
+
+<!-- Admin PIN gate -->
+<div class="modal-overlay" id="adminGateOverlay">
+  <div class="modal">
+    <h3>管理员验证</h3>
+    <p>请输入管理员密码进入后台 · Manager PIN required</p>
+    <div class="pin-gate-dots" id="adminGateDots"></div>
+    <div class="pin-gate-pad" id="adminGatePad"></div>
+    <button class="modal-close" style="margin-top:14px; background:transparent; color:var(--ember); border:1.5px solid var(--ember);" onclick="closeAdminGate()">取消 Cancel</button>
+  </div>
+</div>
+
 <!-- Payment / info modal -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal" id="modalContent"></div>
@@ -691,6 +782,7 @@ const MENU = {
 /* ===================== STATE ===================== */
 let pinBuffer = "";
 let staffName = "";
+let currentRole = "staff"; // 'staff' | 'manager'
 let currentCat = Object.keys(MENU)[0];
 let order = [];
 let orderStatus = "open"; // open -> fired -> paid
@@ -699,6 +791,21 @@ let orderCounter = 1024;
 let currentOrderNo = null;
 let idSeq = 0;
 let parkedOrders = [];
+let completedOrders = []; // {id, type, label, items, subtotal, tax, total, timestamp}
+
+/* Staff accounts — in production this would live in your backend, not the browser. */
+let staffAccounts = [
+  {pin:"9999", name:"Boss", role:"manager"},
+  {pin:"1234", name:"Ming", role:"staff"},
+  {pin:"2345", name:"Alex", role:"staff"},
+  {pin:"3456", name:"Wei", role:"staff"},
+];
+
+/* Hardware settings — placeholders until wired to real printer / Square APIs. */
+let hardwareSettings = {
+  printerName:"Epson TM-T88VI", printerConn:"network", paperWidth:"80",
+  squareLocationId:"", squareDeviceId:"", squareAccessToken:""
+};
 
 /* ===================== CALLER ID / CUSTOMER HISTORY =====================
    In production this data comes from your VoIP provider's webhook (e.g. RingCentral,
@@ -821,8 +928,19 @@ function renderPinDots(){
 }
 function submitPin(){
   if(pinBuffer.length!==4) return;
-  const names = ["Ming","Alex","Wei","Sara","Boss"];
-  staffName = names[parseInt(pinBuffer[0])%names.length] || "Staff";
+  const account = staffAccounts.find(a=>a.pin===pinBuffer);
+  if(!account){
+    document.getElementById('pinLabel').textContent = '密码不正确 PIN not found';
+    document.querySelectorAll('#pinDots .pin-dot').forEach(d=>d.classList.add('err'));
+    setTimeout(()=>{
+      pinBuffer='';
+      document.getElementById('pinLabel').textContent = '请输入密码 Enter your PIN';
+      renderPinDots();
+    }, 500);
+    return;
+  }
+  staffName = account.name;
+  currentRole = account.role;
   document.getElementById('staffName').textContent = staffName;
   pinBuffer='';
   renderPinDots();
@@ -953,7 +1071,7 @@ function enterOrderScreen(){
 }
 function exitOrderToHome(){
   if(order.length>0 && orderStatus==='open'){
-    if(!confirm('订单还未暂存或送出，确定要离开吗？\\nOrder not saved yet, leave anyway?')) return;
+    if(!confirm('订单还未暂存或送出，确定要离开吗？\nOrder not saved yet, leave anyway?')) return;
   }
   goHome();
 }
@@ -1118,6 +1236,7 @@ document.getElementById('payBtn').onclick = ()=>{
   setTimeout(()=>{
     orderStatus = 'paid';
     saveCustomerHistory(orderMeta, order);
+    saveCompletedOrder();
     content.innerHTML = `
       <div class="checkmark">✓</div>
       <h3>支付成功</h3>
@@ -1138,6 +1257,291 @@ document.getElementById('newBtn').onclick = ()=>{
 
 function closeModal(){
   document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function saveCompletedOrder(){
+  const {subtotal, tax, total} = calcTotal(order);
+  completedOrders.push({
+    id: currentOrderNo,
+    type: orderMeta.type,
+    label: contextLabel(),
+    items: order.map(l=>({...l})),
+    subtotal, tax, total,
+    timestamp: new Date()
+  });
+}
+
+/* ===================== ADMIN: PIN GATE ===================== */
+let adminGateBuffer = "";
+function renderAdminGatePad(){
+  const pad = document.getElementById('adminGatePad');
+  pad.innerHTML = '';
+  ['1','2','3','4','5','6','7','8','9','C','0','OK'].forEach(k=>{
+    const btn = document.createElement('button');
+    btn.textContent = k;
+    if(k==='C'){ btn.onclick = ()=>{adminGateBuffer=''; renderAdminGateDots();}; }
+    else if(k==='OK'){ btn.onclick = submitAdminGate; }
+    else { btn.onclick = ()=>{ if(adminGateBuffer.length<4){ adminGateBuffer+=k; renderAdminGateDots(); if(adminGateBuffer.length===4) setTimeout(submitAdminGate,150);} }; }
+    pad.appendChild(btn);
+  });
+}
+function renderAdminGateDots(){
+  const wrap = document.getElementById('adminGateDots');
+  wrap.innerHTML = '';
+  for(let i=0;i<4;i++){
+    const d = document.createElement('div');
+    d.className = 'pgd' + (i<adminGateBuffer.length ? ' filled':'');
+    wrap.appendChild(d);
+  }
+}
+function openAdminGate(){
+  adminGateBuffer = "";
+  renderAdminGateDots();
+  renderAdminGatePad();
+  document.getElementById('adminGateOverlay').classList.add('show');
+}
+function closeAdminGate(){
+  document.getElementById('adminGateOverlay').classList.remove('show');
+}
+function submitAdminGate(){
+  if(adminGateBuffer.length!==4) return;
+  const account = staffAccounts.find(a=>a.pin===adminGateBuffer && a.role==='manager');
+  if(!account){
+    alert('密码不正确，或该账号没有管理员权限\nIncorrect PIN or not a manager account');
+    adminGateBuffer = "";
+    renderAdminGateDots();
+    return;
+  }
+  closeAdminGate();
+  showScreen('screen-admin');
+  switchAdminTab('menu');
+}
+
+/* ===================== ADMIN: TAB SWITCHING ===================== */
+function switchAdminTab(tab){
+  document.querySelectorAll('.admin-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  const body = document.getElementById('adminBody');
+  if(tab==='menu') renderAdminMenu(body);
+  else if(tab==='reports') renderAdminReports(body);
+  else if(tab==='staff') renderAdminStaff(body);
+  else if(tab==='history') renderAdminHistory(body);
+  else if(tab==='settings') renderAdminSettings(body);
+}
+
+/* ===================== ADMIN: MENU MANAGEMENT ===================== */
+function renderAdminMenu(body){
+  let html = `<h2>菜单管理 Menu Management</h2>`;
+  Object.keys(MENU).forEach(cat=>{
+    html += `<div class="admin-section"><h3>${cat}</h3><table class="admin-table"><thead><tr>
+      <th>菜品名 Name</th><th style="width:120px;">价格 Price</th><th style="width:50px;"></th>
+    </tr></thead><tbody>`;
+    MENU[cat].forEach((item,idx)=>{
+      html += `<tr>
+        <td><input type="text" value="${item.name}" onchange="updateMenuItem('${cat}',${idx},'name',this.value)"></td>
+        <td><input type="number" step="0.01" value="${item.price.toFixed(2)}" onchange="updateMenuItem('${cat}',${idx},'price',this.value)"></td>
+        <td><button class="row-del" onclick="deleteMenuItem('${cat}',${idx})">✕</button></td>
+      </tr>`;
+    });
+    html += `</tbody></table>
+      <div class="admin-add-form">
+        <input type="text" id="newItemName-${cat}" placeholder="新菜品名 e.g. Spicy Wontons 红油抄手">
+        <input type="number" step="0.01" id="newItemPrice-${cat}" placeholder="价格" style="width:100px;">
+        <button class="admin-btn" onclick="addMenuItem('${cat}')">＋ 添加菜品</button>
+      </div>
+    </div>`;
+  });
+  html += `<div class="admin-section"><h3>新增分类 Add Category</h3>
+    <div class="admin-add-form">
+      <input type="text" id="newCatName" placeholder="分类名 e.g. 火锅 Hot Pot">
+      <button class="admin-btn" onclick="addMenuCategory()">＋ 添加分类</button>
+    </div></div>`;
+  body.innerHTML = html;
+}
+function updateMenuItem(cat, idx, field, val){
+  if(field==='price') MENU[cat][idx].price = parseFloat(val)||0;
+  else MENU[cat][idx].name = val;
+}
+function deleteMenuItem(cat, idx){
+  if(!confirm('确定删除这个菜品吗？Delete this item?')) return;
+  MENU[cat].splice(idx,1);
+  renderAdminMenu(document.getElementById('adminBody'));
+}
+function addMenuItem(cat){
+  const nameInput = document.getElementById(`newItemName-${cat}`);
+  const priceInput = document.getElementById(`newItemPrice-${cat}`);
+  const name = nameInput.value.trim();
+  const price = parseFloat(priceInput.value);
+  if(!name || isNaN(price)){ alert('请填写菜品名和价格 Please fill in name and price'); return; }
+  MENU[cat].push({name, price});
+  renderAdminMenu(document.getElementById('adminBody'));
+}
+function addMenuCategory(){
+  const input = document.getElementById('newCatName');
+  const name = input.value.trim();
+  if(!name){ return; }
+  if(MENU[name]){ alert('该分类已存在 Category already exists'); return; }
+  MENU[name] = [];
+  renderAdminMenu(document.getElementById('adminBody'));
+}
+
+/* ===================== ADMIN: REPORTS ===================== */
+function renderAdminReports(body){
+  const today = new Date();
+  const isToday = d => d.getFullYear()===today.getFullYear() && d.getMonth()===today.getMonth() && d.getDate()===today.getDate();
+  const todays = completedOrders.filter(o=>isToday(o.timestamp));
+  const revenue = todays.reduce((s,o)=>s+o.total,0);
+  const avgOrder = todays.length ? revenue/todays.length : 0;
+
+  const qtyMap = {};
+  todays.forEach(o=> o.items.forEach(l=>{ qtyMap[l.name] = (qtyMap[l.name]||0) + l.qty; }));
+  const topItems = Object.entries(qtyMap).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const maxQty = topItems.length ? topItems[0][1] : 1;
+
+  let html = `<h2>销售报表 Sales Reports</h2>
+    <div class="stat-row">
+      <div class="stat-card"><div class="sc-label">今日营业额 Today's Revenue</div><div class="sc-val">$${revenue.toFixed(2)}</div></div>
+      <div class="stat-card"><div class="sc-label">今日订单数 Orders Today</div><div class="sc-val">${todays.length}</div></div>
+      <div class="stat-card"><div class="sc-label">平均客单价 Avg Order</div><div class="sc-val">$${avgOrder.toFixed(2)}</div></div>
+    </div>
+    <div class="admin-section"><h3>今日热销菜品 Top Items Today</h3>`;
+  if(topItems.length===0){
+    html += `<p style="color:var(--slate); font-size:13.5px;">今天还没有已完成的订单 No completed orders yet today.</p>`;
+  } else {
+    topItems.forEach(([name,qty])=>{
+      html += `<div class="bar-row"><div class="br-name">${name}</div>
+        <div class="br-track"><div class="br-fill" style="width:${(qty/maxQty*100)}%"></div></div>
+        <div class="br-qty">${qty} 份</div></div>`;
+    });
+  }
+  html += `</div>`;
+  body.innerHTML = html;
+}
+
+/* ===================== ADMIN: STAFF ACCOUNTS ===================== */
+function renderAdminStaff(body){
+  let html = `<h2>员工账号 Staff Accounts</h2>
+    <table class="admin-table"><thead><tr>
+      <th>姓名 Name</th><th style="width:120px;">密码 PIN</th><th style="width:140px;">权限 Role</th><th style="width:50px;"></th>
+    </tr></thead><tbody>`;
+  staffAccounts.forEach((a,idx)=>{
+    html += `<tr>
+      <td><input type="text" value="${a.name}" onchange="updateStaff(${idx},'name',this.value)"></td>
+      <td><input type="text" maxlength="4" value="${a.pin}" onchange="updateStaff(${idx},'pin',this.value)"></td>
+      <td><select onchange="updateStaff(${idx},'role',this.value)">
+        <option value="staff" ${a.role==='staff'?'selected':''}>员工 Staff</option>
+        <option value="manager" ${a.role==='manager'?'selected':''}>管理员 Manager</option>
+      </select></td>
+      <td><button class="row-del" onclick="deleteStaff(${idx})">✕</button></td>
+    </tr>`;
+  });
+  html += `</tbody></table>
+    <div class="admin-add-form">
+      <input type="text" id="newStaffName" placeholder="姓名 Name">
+      <input type="text" id="newStaffPin" maxlength="4" placeholder="4位密码 PIN" style="width:100px;">
+      <select id="newStaffRole"><option value="staff">员工 Staff</option><option value="manager">管理员 Manager</option></select>
+      <button class="admin-btn" onclick="addStaff()">＋ 添加员工</button>
+    </div>`;
+  body.innerHTML = html;
+}
+function updateStaff(idx, field, val){
+  if(field==='pin'){ val = val.replace(/\D/g,'').slice(0,4); }
+  staffAccounts[idx][field] = val;
+}
+function deleteStaff(idx){
+  if(staffAccounts.length<=1){ alert('至少要保留一个账号 Must keep at least one account'); return; }
+  if(!confirm('确定删除这个账号吗？Delete this account?')) return;
+  staffAccounts.splice(idx,1);
+  renderAdminStaff(document.getElementById('adminBody'));
+}
+function addStaff(){
+  const name = document.getElementById('newStaffName').value.trim();
+  const pin = document.getElementById('newStaffPin').value.trim();
+  const role = document.getElementById('newStaffRole').value;
+  if(!name || pin.length!==4 || isNaN(pin)){ alert('请填写姓名和 4 位数字密码 Please enter name and a 4-digit PIN'); return; }
+  if(staffAccounts.some(a=>a.pin===pin)){ alert('该密码已被使用 PIN already in use'); return; }
+  staffAccounts.push({name, pin, role});
+  renderAdminStaff(document.getElementById('adminBody'));
+}
+
+/* ===================== ADMIN: ORDER HISTORY ===================== */
+function renderAdminHistory(body){
+  let html = `<h2>历史订单 Order History</h2>`;
+  if(completedOrders.length===0){
+    html += `<div class="history-empty">暂无已完成的订单<br>No completed orders yet</div>`;
+  } else {
+    [...completedOrders].reverse().forEach((o,revIdx)=>{
+      const idx = completedOrders.length-1-revIdx;
+      const itemsHtml = o.items.map(l=>`${l.qty}x ${l.name}${l.note?' ('+l.note+')':''} — $${(l.price*l.qty).toFixed(2)}`).join('<br>');
+      html += `<div class="history-row" onclick="this.classList.toggle('expanded')">
+        <div class="hr-top">
+          <div>
+            <div class="hr-label">${o.label} <span style="color:var(--slate); font-weight:400;">#${o.id}</span></div>
+            <div class="hr-time">${o.timestamp.toLocaleString('en-US',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
+          </div>
+          <div class="hr-total">$${o.total.toFixed(2)}</div>
+        </div>
+        <div class="hr-items">${itemsHtml}</div>
+      </div>`;
+    });
+  }
+  body.innerHTML = html;
+}
+
+/* ===================== ADMIN: HARDWARE SETTINGS ===================== */
+function renderAdminSettings(body){
+  const s = hardwareSettings;
+  body.innerHTML = `
+    <h2>打印机 / 刷卡机设置 Hardware Settings</h2>
+    <div class="admin-section">
+      <h3>小票打印机 Kitchen / Receipt Printer</h3>
+      <div class="settings-form">
+        <div class="field"><label>打印机型号 Printer Model/Name</label>
+          <input type="text" id="set-printerName" value="${s.printerName}"></div>
+        <div class="field"><label>连接方式 Connection</label>
+          <select id="set-printerConn">
+            <option value="network" ${s.printerConn==='network'?'selected':''}>网络 Network (IP)</option>
+            <option value="usb" ${s.printerConn==='usb'?'selected':''}>USB</option>
+            <option value="bluetooth" ${s.printerConn==='bluetooth'?'selected':''}>蓝牙 Bluetooth</option>
+          </select></div>
+        <div class="field"><label>小票纸宽度 Paper Width</label>
+          <select id="set-paperWidth">
+            <option value="58" ${s.paperWidth==='58'?'selected':''}>58mm</option>
+            <option value="80" ${s.paperWidth==='80'?'selected':''}>80mm</option>
+          </select></div>
+        <div class="settings-note">当前打印用的是浏览器打印(window.print)。接入真实小票/厨房打印机需要一个本地打印服务(监听 ESC/POS 指令),这里先保存配置，方便以后接入。</div>
+        <button class="admin-btn save" onclick="saveHardwareSettings()">保存设置 Save</button>
+        <div class="save-toast" id="printerSaveToast">✓ 已保存 Saved</div>
+      </div>
+    </div>
+    <div class="admin-section">
+      <h3>Square 读卡器 Card Reader</h3>
+      <div class="settings-form">
+        <div class="field"><label>Square Location ID</label>
+          <input type="text" id="set-squareLocation" placeholder="e.g. L1AB2CD3EF4GH" value="${s.squareLocationId}"></div>
+        <div class="field"><label>Square Device ID (Terminal)</label>
+          <input type="text" id="set-squareDevice" placeholder="e.g. 9fa747a2-25ff-48ee..." value="${s.squareDeviceId}"></div>
+        <div class="field"><label>Square Access Token</label>
+          <input type="password" id="set-squareToken" placeholder="sq0atp-..." value="${s.squareAccessToken}"></div>
+        <div class="settings-note">这些信息从你的 Square 开发者账号后台获取(developer.squareup.com)。填好之后就能把"刷卡结账"从模拟换成真实的 Terminal API 调用。</div>
+        <button class="admin-btn save" onclick="saveHardwareSettings()">保存设置 Save</button>
+      </div>
+    </div>
+  `;
+}
+function saveHardwareSettings(){
+  hardwareSettings = {
+    printerName: document.getElementById('set-printerName').value,
+    printerConn: document.getElementById('set-printerConn').value,
+    paperWidth: document.getElementById('set-paperWidth').value,
+    squareLocationId: document.getElementById('set-squareLocation').value,
+    squareDeviceId: document.getElementById('set-squareDevice').value,
+    squareAccessToken: document.getElementById('set-squareToken').value,
+  };
+  const toast = document.getElementById('printerSaveToast');
+  if(toast){
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 2000);
+  }
 }
 
 /* ===================== INIT ===================== */
